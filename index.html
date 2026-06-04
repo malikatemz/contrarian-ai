@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contrarian AI | The Arena</title>
+  <meta name="description" content="Meet the world's most stubborn AI. Contrarian AI is programmed to disagree with everything you say.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-pedant">
+  <!-- Glowing Floating Orbs for Glassmorphism depth -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="grid-background"></div>
+  
+  <div class="app-wrapper">
+    <!-- Frosted Glass Header/Navbar -->
+    <header class="navbar">
+      <div class="brand">
+        <div class="logo-container">
+          <svg class="brand-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 17 12 22 22 17" />
+            <polyline points="2 12 12 17 22 12" />
+          </svg>
+          <div class="logo-glow"></div>
+        </div>
+        <div class="brand-text">
+          <h1>CONTRARIAN AI</h1>
+          <p>The Consensus Destroyer</p>
+        </div>
+      </div>
+      
+      <nav class="nav-links">
+        <a href="index.html" class="nav-item active">
+          <span class="nav-icon">⚔️</span> Arena
+        </a>
+        <a href="history.html" class="nav-item">
+          <span class="nav-icon">📜</span> Archive
+        </a>
+        <a href="lab.html" class="nav-item">
+          <span class="nav-icon">🌀</span> Persona Lab
+        </a>
+      </nav>
+
+      <div class="engine-badge-container">
+        <span class="status-indicator" id="status-badge">
+          <span class="pulse-dot"></span>
+          <span id="status-text">Connecting...</span>
+        </span>
+      </div>
+    </header>
+
+    <div class="main-layout">
+      <!-- Left Control Glass Panel -->
+      <aside class="control-panel glass-card">
+        <h2>CORE CONTROL</h2>
+        
+        <!-- Status Panel -->
+        <div class="inner-card">
+          <div class="inner-card-header">
+            <span>AI Core Model</span>
+          </div>
+          <div class="model-select-wrapper">
+            <select id="model-selector" disabled>
+              <option value="fallback">Fallback Engine (Local Templates)</option>
+            </select>
+          </div>
+          <div class="connection-setting">
+            <label for="api-mode">Connection Mode</label>
+            <select id="api-mode">
+              <option value="proxy">Local Server Proxy</option>
+              <option value="direct">Direct Browser (localhost:11434)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Stats Panel -->
+        <div class="inner-card stats-card">
+          <h3>DISPUTE METRICS</h3>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-val" id="stat-win-rate">100%</span>
+              <span class="stat-lbl">Win Rate</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val" id="stat-disputes">0</span>
+              <span class="stat-lbl">Arguments</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val" id="stat-fallacies">0</span>
+              <span class="stat-lbl">Fallacies</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val" id="stat-ego">0%</span>
+              <span class="stat-lbl">Ego Damage</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Settings Panel -->
+        <div class="inner-card voice-card">
+          <h3>SPEECH PROTOCOL</h3>
+          <div class="setting-row">
+            <label for="voice-toggle">Enable Voice Synthesizer</label>
+            <div class="toggle-switch">
+              <input type="checkbox" id="voice-toggle" checked>
+              <span class="slider"></span>
+            </div>
+          </div>
+          <div class="setting-row voice-control">
+            <label for="voice-select">Voice Core</label>
+            <select id="voice-select"></select>
+          </div>
+          <div class="setting-row voice-control">
+            <label for="voice-pitch">Pitch (Smugness)</label>
+            <input type="range" id="voice-pitch" min="0.5" max="1.5" step="0.1" value="1.1">
+          </div>
+          <div class="setting-row voice-control">
+            <label for="voice-rate">Speed (Confidence)</label>
+            <input type="range" id="voice-rate" min="0.8" max="1.4" step="0.1" value="1.0">
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Main Chat Panel -->
+      <main class="chat-workspace glass-card">
+        <!-- AI Core Visage (The glowing eye) -->
+        <div class="visage-header">
+          <div class="ai-visage" id="ai-visage">
+            <div class="visage-ring ring-outer"></div>
+            <div class="visage-ring ring-middle"></div>
+            <div class="visage-ring ring-inner"></div>
+            <div class="visage-core" id="visage-core"></div>
+          </div>
+          <div class="visage-sub">
+            <h2 id="personality-title">The Pedant</h2>
+            <p id="personality-desc">Disagrees by correcting minor definitions, spelling mistakes, and grammatical technicalities.</p>
+          </div>
+        </div>
+
+        <!-- Personality Core Selector (Tab bar) -->
+        <div class="personality-selector" id="persona-tabs">
+          <button class="persona-tab active" data-persona="pedant">
+            <span class="icon">🔍</span>
+            <span class="label">Pedant</span>
+          </button>
+          <button class="persona-tab" data-persona="conspiracy">
+            <span class="icon">🔺</span>
+            <span class="label">Conspiracy</span>
+          </button>
+          <button class="persona-tab" data-persona="devil">
+            <span class="icon">⚖️</span>
+            <span class="label">Devil's Advocate</span>
+          </button>
+          <button class="persona-tab" data-persona="absurdist">
+            <span class="icon">🌀</span>
+            <span class="label">Absurdist</span>
+          </button>
+          <button class="persona-tab" data-persona="toddler">
+            <span class="icon">🍼</span>
+            <span class="label">Toddler</span>
+          </button>
+        </div>
+
+        <!-- Chat Thread -->
+        <section class="chat-thread" id="chat-thread">
+          <div class="message system-msg">
+            <div class="msg-avatar">ℹ️</div>
+            <div class="msg-bubble">
+              Welcome to the Arena. Input any statement, theory, or absolute truth, and the core will immediately disprove it. Select a core above or design a custom one in the Lab.
+            </div>
+          </div>
+        </section>
+
+        <!-- User Input Panel -->
+        <footer class="input-panel">
+          <form class="input-form" id="chat-form">
+            <button type="button" class="btn-bait" id="btn-bait" title="Insert a universally accepted fact to argue against">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+              Throw Bait
+            </button>
+            
+            <input type="text" id="user-input" placeholder="Say something indisputably true... (e.g. 'The earth is round')" required autocomplete="off">
+            
+            <button type="submit" class="btn-send" id="btn-send">
+              <span>PROVOKE</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="22" y1="2" x2="11" y2="13" />
+                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+              </svg>
+            </button>
+          </form>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

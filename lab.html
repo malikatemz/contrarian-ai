@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contrarian AI | The Persona Lab</title>
+  <meta name="description" content="Synthesize custom contrarian AI personalities.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-pedant">
+  <!-- Glowing Floating Orbs for Glassmorphism depth -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="grid-background"></div>
+  
+  <div class="app-wrapper">
+    <!-- Frosted Glass Header/Navbar -->
+    <header class="navbar">
+      <div class="brand">
+        <div class="logo-container">
+          <svg class="brand-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 17 12 22 22 17" />
+            <polyline points="2 12 12 17 22 12" />
+          </svg>
+          <div class="logo-glow"></div>
+        </div>
+        <div class="brand-text">
+          <h1>CONTRARIAN AI</h1>
+          <p>The Consensus Destroyer</p>
+        </div>
+      </div>
+      
+      <nav class="nav-links">
+        <a href="index.html" class="nav-item">
+          <span class="nav-icon">⚔️</span> Arena
+        </a>
+        <a href="history.html" class="nav-item">
+          <span class="nav-icon">📜</span> Archive
+        </a>
+        <a href="lab.html" class="nav-item active">
+          <span class="nav-icon">🌀</span> Persona Lab
+        </a>
+      </nav>
+
+      <div class="engine-badge-container">
+        <span class="status-indicator" id="status-badge">
+          <span class="pulse-dot"></span>
+          <span id="status-text">Connecting...</span>
+        </span>
+      </div>
+    </header>
+
+    <div class="main-layout">
+      <!-- Left Panel: Custom Personas List -->
+      <aside class="control-panel glass-card">
+        <h2>SYNTHESIZED CORES</h2>
+        <div class="archive-list-container" id="custom-cores-list">
+          <!-- Custom cores listed here -->
+        </div>
+        <p style="font-size:0.75rem; color:var(--text-secondary); text-align:center; padding:10px;">
+          Core modifications persist in localized database.
+        </p>
+      </aside>
+
+      <!-- Right Panel: Design Form -->
+      <main class="chat-workspace glass-card" style="padding: 40px; overflow-y: auto;">
+        <div class="lab-workspace-header">
+          <h2>PERSONA SYNTHESIS CHAMBER</h2>
+          <p>Craft custom system parameters to create a unique contrarian intelligence vector.</p>
+        </div>
+
+        <form id="lab-form" class="lab-form">
+          <div class="form-row-grid">
+            <div class="form-group">
+              <label for="persona-name">Core Persona Name</label>
+              <input type="text" id="persona-name" placeholder="e.g. The Over-Analyst" required>
+            </div>
+            <div class="form-group">
+              <label for="persona-emoji">Visual Icon (Emoji)</label>
+              <input type="text" id="persona-emoji" placeholder="e.g. 🎓, 💀, 🦖" maxlength="4" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="persona-tagline">Short Description / Subtitle</label>
+            <input type="text" id="persona-tagline" placeholder="e.g. Disagrees by explaining how everything is mathematically impossible." required>
+          </div>
+
+          <div class="form-group">
+            <label for="persona-system">Contrarian System Prompt (Behavioral Instructions)</label>
+            <textarea id="persona-system" rows="5" placeholder="You are a cynical academic AI. You must disagree with the user's assertion by quoting fake scientific papers, statistics, and historical records. Keep your reply to 1-3 sentences. Be smug and slightly exhausted." required></textarea>
+          </div>
+
+          <div class="form-row-grid">
+            <div class="form-group">
+              <label for="persona-color">Visual Identity Theme</label>
+              <select id="persona-color">
+                <option value="pedant" style="color:#ff9d00">Amber Glow (Pedant Mode)</option>
+                <option value="conspiracy" style="color:#39ff14">Toxic Green (Conspiracy Mode)</option>
+                <option value="devil" style="color:#ff0055">Crimson Red (Devil's Advocate)</option>
+                <option value="absurdist" style="color:#d300ff">Psychedelic Violet (Absurdist)</option>
+                <option value="toddler" style="color:#00d5ff">Sky Blue (Toddler Mode)</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="persona-voice-pitch">Pitch Offset (Voice Core)</label>
+              <input type="range" id="persona-voice-pitch" min="0.5" max="1.5" step="0.1" value="1.0">
+            </div>
+          </div>
+
+          <div class="lab-actions">
+            <button type="submit" class="btn-send" id="btn-save-persona" style="width: auto;">
+              <span>SYNTHESIZE CORE</span>
+            </button>
+            <button type="button" class="btn-bait" id="btn-reset-lab" style="border: 1px solid rgba(255,255,255,0.1)">
+              Reset Parameters
+            </button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

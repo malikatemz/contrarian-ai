@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contrarian AI | The Archive</title>
+  <meta name="description" content="View past arguments and disputes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-pedant">
+  <!-- Glowing Floating Orbs for Glassmorphism depth -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="grid-background"></div>
+  
+  <div class="app-wrapper">
+    <!-- Frosted Glass Header/Navbar -->
+    <header class="navbar">
+      <div class="brand">
+        <div class="logo-container">
+          <svg class="brand-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 17 12 22 22 17" />
+            <polyline points="2 12 12 17 22 12" />
+          </svg>
+          <div class="logo-glow"></div>
+        </div>
+        <div class="brand-text">
+          <h1>CONTRARIAN AI</h1>
+          <p>The Consensus Destroyer</p>
+        </div>
+      </div>
+      
+      <nav class="nav-links">
+        <a href="index.html" class="nav-item">
+          <span class="nav-icon">⚔️</span> Arena
+        </a>
+        <a href="history.html" class="nav-item active">
+          <span class="nav-icon">📜</span> Archive
+        </a>
+        <a href="lab.html" class="nav-item">
+          <span class="nav-icon">🌀</span> Persona Lab
+        </a>
+      </nav>
+
+      <div class="engine-badge-container">
+        <span class="status-indicator" id="status-badge">
+          <span class="pulse-dot"></span>
+          <span id="status-text">Connecting...</span>
+        </span>
+      </div>
+    </header>
+
+    <div class="main-layout">
+      <!-- Left Panel: Debates Log List -->
+      <aside class="control-panel glass-card">
+        <h2>DEBATE ARCHIVES</h2>
+        <div class="inner-card search-card">
+          <input type="text" id="archive-search" placeholder="Search past disputes...">
+        </div>
+        
+        <div class="archive-list-container" id="archive-list">
+          <div class="empty-archive">No archived disputes found. Start a debate in the Arena.</div>
+        </div>
+        
+        <button class="btn-danger-action" id="btn-clear-archive">
+          <span>Purge All Records</span>
+        </button>
+      </aside>
+
+      <!-- Right Panel: Archive Viewer -->
+      <main class="chat-workspace glass-card" id="archive-viewer">
+        <div class="archive-welcome-message" id="viewer-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+            <path d="M12 16v-4"/>
+            <path d="M12 8h.01"/>
+          </svg>
+          <h3>No Debate Selected</h3>
+          <p>Select an archived dispute from the log on the left to re-read the debate, verify logical fallacies, or replay the AI's response core.</p>
+        </div>
+        
+        <div class="archive-content" id="viewer-content" style="display: none;">
+          <div class="visage-header">
+            <div class="visage-sub">
+              <h2 id="archive-title">Debate Log #01</h2>
+              <p id="archive-subtitle">Core: Pedant | Date: 2026-06-04</p>
+            </div>
+            <button class="btn-secondary-action" id="btn-delete-debate" style="margin-left: auto;">
+              Delete Record
+            </button>
+          </div>
+          
+          <section class="chat-thread" id="archive-thread">
+            <!-- Messages will be injected here -->
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
