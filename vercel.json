@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/api/models", "destination": "/api/models" },
+    { "source": "/api/chat", "destination": "/api/chat" },
+    { "source": "/(.*)", "destination": "/public/$1" }
+  ],
+  "functions": {
+    "api/chat.js": { "maxDuration": 30 },
+    "api/models.js": { "maxDuration": 10 }
+  }
+}
